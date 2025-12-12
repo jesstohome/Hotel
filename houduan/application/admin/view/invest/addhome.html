@@ -1,0 +1,28 @@
+<form class="layui-form layui-card" action="{:request()->url()}" data-auto="true" method="post" autocomplete="off">
+    <div class="layui-card-body padding-left-40" style="color:red;">
+        <span style="color: green;">项目房间单价：{$omoney}</span>
+        <span style="margin-left:50px;color: green;">项目收益率：{$shouyi}%</span>
+    </div>
+    <div class="layui-card-body padding-left-40">
+        <div class="layui-form-item layui-row layui-col-space15">
+            <label class="layui-col-xs4 relative">
+                <span class="color-green">设置房间数量</span>
+                <input name="num" class="layui-input" id="shuliang" oninput="compute()" type="number" required placeholder="请输入数量" value="{$day}">
+            </label>
+            <label class="layui-col-xs4 relative">
+                <span class="color-green">房间投资单价</span>
+                <input name="money" class="layui-input" id="danjia" oninput="compute()" type="number" required placeholder="请输入单价" value="{$omoney}">
+            </label>
+        </div>
+    </div>
+    
+    <div class="hr-line-dashed"></div>
+    <input type='hidden' value='{$pid}' name='pid'>
+
+    <div class="layui-form-item text-center">
+        <button class="layui-btn" type='submit'>提交</button>
+    </div>
+
+</form>
+{block name='script'}
+{/block}

@@ -1,0 +1,87 @@
+<form class="layui-form layui-card" action="{:request()->url()}" data-auto="true" method="post" autocomplete="off">
+    <div class="layui-card-body padding-left-40" style="color:red;">剩余房间数量：{$day}
+        <span style="margin-left:50px;color: green;">投资房间单价：{$omoney}</span>
+        <span style="margin-left:50px;color: green;">项目收益率：{$shouyi}%</span>
+        <span style="margin-left:50px;color:#2900ff">预计收益：</span><span style="color:#2900ff" id="jisuan">0</span>
+    </div>
+    <div class="layui-card-body padding-left-40">
+        <div class="layui-form-item layui-row layui-col-space15">
+            <!--<label class="layui-col-xs4 relative">-->
+            <!--    <span class="color-green">订单类型</span>-->
+            <!--    <select class="layui-select" name="type">-->
+            <!--        {foreach ['0'=>'订购房间','1'=>'酒水','2'=>'早餐','3'=>'洗浴用品'] as $k=>$v}-->
+            <!--        <option value="{$k}">{$v}</option>-->
+            <!--        {/foreach}-->
+            <!--    </select>-->
+            <!--</label>-->
+            <label class="layui-col-xs4 relative">
+                <span class="color-green">房间数量</span>
+                <input name="num" class="layui-input" id="shuliang" oninput="compute()" type="number" required placeholder="请输入数量" value="">
+            </label>
+            <label class="layui-col-xs4 relative">
+                <span class="color-green">房间单价</span>
+                <input name="money" class="layui-input" id="danjia" oninput="compute()" type="number" required placeholder="请输入单价" value="">
+            </label>
+        </div>
+        <!--<div class="layui-form-item layui-row layui-col-space15">-->
+        <!--    <label class="layui-col-xs4 relative">-->
+        <!--        <span class="color-green">酒水数量</span>-->
+        <!--        <input name="jnum" class="layui-input" id="jshuliang" oninput="compute()" type="number" required placeholder="请输入数量" value="">-->
+        <!--    </label>-->
+        <!--    <label class="layui-col-xs4 relative">-->
+        <!--        <span class="color-green">酒水单价</span>-->
+        <!--        <input name="jmoney" class="layui-input" id="jdanjia" oninput="compute()" type="number" required placeholder="请输入单价" value="">-->
+        <!--    </label>-->
+        <!--</div>-->
+        <!--<div class="layui-form-item layui-row layui-col-space15">-->
+        <!--    <label class="layui-col-xs4 relative">-->
+        <!--        <span class="color-green">早餐数量</span>-->
+        <!--        <input name="znum" class="layui-input" id="zshuliang" oninput="compute()" type="number" required placeholder="请输入数量" value="">-->
+        <!--    </label>-->
+        <!--    <label class="layui-col-xs4 relative">-->
+        <!--        <span class="color-green">早餐单价</span>-->
+        <!--        <input name="zmoney" class="layui-input" id="zdanjia" oninput="compute()" type="number" required placeholder="请输入单价" value="">-->
+        <!--    </label>-->
+        <!--</div>-->
+        <!--<div class="layui-form-item layui-row layui-col-space15">-->
+        <!--    <label class="layui-col-xs4 relative">-->
+        <!--        <span class="color-green">洗浴用品数量</span>-->
+        <!--        <input name="xnum" class="layui-input" id="xshuliang" oninput="compute()" type="number" required placeholder="请输入数量" value="">-->
+        <!--    </label>-->
+        <!--    <label class="layui-col-xs4 relative">-->
+        <!--        <span class="color-green">洗浴用品单价</span>-->
+        <!--        <input name="xmoney" class="layui-input" id="xdanjia" oninput="compute()" type="number" required placeholder="请输入单价" value="">-->
+        <!--    </label>-->
+        <!--</div>-->
+    </div>
+    
+    <div class="hr-line-dashed"></div>
+    <input type='hidden' value='{$pid}' name='pid'>
+
+    <div class="layui-form-item text-center">
+        <button class="layui-btn" type='submit'>提交</button>
+    </div>
+
+</form>
+{block name='script'}
+<script>
+    window.form.render();
+    function compute(){
+        var shouyi = document.getElementById("jisuan")
+        var shuliang = document.getElementById("shuliang").value
+        var danjia = document.getElementById("danjia").value
+        // var jshuliang = document.getElementById("jshuliang").value
+        // var jdanjia = document.getElementById("jdanjia").value
+        // var zshuliang = document.getElementById("zshuliang").value
+        // var zdanjia = document.getElementById("zdanjia").value
+        // var xshuliang = document.getElementById("xshuliang").value
+        // var xdanjia = document.getElementById("xdanjia").value
+        // var fshouyi = (shuliang*danjia*{$shouyi}/100).toFixed(2);
+        // var jshouyi = (jshuliang*jdanjia*{$shouyi}/100).toFixed(2);
+        // var zshouyi = (zshuliang*zdanjia*{$shouyi}/100).toFixed(2);
+        // var xshouyi = (xshuliang*xdanjia*{$shouyi}/100).toFixed(2);
+        // shouyi.innerHTML = (Number(fshouyi) + Number(jshouyi) + Number(zshouyi) + Number(xshouyi)).toFixed(2);
+        shouyi.innerHTML = (shuliang*danjia*{$shouyi}/100).toFixed(2);
+    }
+</script>
+{/block}

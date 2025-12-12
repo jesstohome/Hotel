@@ -1,0 +1,111 @@
+{extend name='admin@main'}
+{block name="button"}
+<!--{if auth("add")}-->
+<!--<button data-modal='{:url("add")}' data-title="添加银行卡" class='layui-btn layui-btn-sm'>添加银行卡</button>-->
+<!--{/if}-->
+<!--{if auth("remove")}-->
+<!--<button data-action='{:url("remove")}' data-rule="id#{key}" data-csrf="{:systoken('remove')}" data-confirm="确定要删除这些记录吗？" class='layui-btn layui-btn-sm layui-btn-primary'>删除记录</button>-->
+<!--{/if}-->
+{/block}
+{block name="content"}
+<div class="think-box-shadow">
+    <fieldset>
+        <legend>条件搜索</legend>
+        <form class="layui-form layui-form-pane form-search" action="{:request()->url()}" onsubmit="return false" method="get" autocomplete="off">
+            <div class="layui-form-item layui-inline">
+                <label class="layui-form-label">用户名</label>
+                <div class="layui-input-inline">
+                    <input name="u_phone" value="{$Think.get.u_phone|default=''}" placeholder="请输入用户名" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item layui-inline">
+                <label class="layui-form-label">姓名</label>
+                <div class="layui-input-inline">
+                    <input name="u_name" value="{$Think.get.u_name|default=''}" placeholder="请输入姓名" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item layui-inline">
+                <button class="layui-btn layui-btn-primary"><i class="layui-icon">&#xe615;</i> 搜 索</button>
+            </div>
+        </form>
+        <script>form.render()</script>
+    </fieldset>
+    <table class="layui-table margin-top-10" lay-skin="line">
+        {notempty name='list'}
+        <thead>
+        <tr>
+            <th class='list-table-check-td think-checkbox'>
+                <label><input data-auto-none data-check-target='.list-check-box' type='checkbox'></label>
+            </th>
+            <th class='text-center nowrap'>编号</th>
+            <th class='text-center nowrap'>账号</th>
+            <th class="text-center nowrap">姓名</th>
+            <th class="text-center nowrap">身份证号</th>
+            <th class="text-center nowrap">身份证正面</th>
+            <th class="text-center nowrap">身份证反面</th>
+            <th class="text-center nowrap">提交时间</th>
+            <th class="text-center nowrap">状态</th>
+            <!--<th class="text-center nowrap">钱包二维码</th>-->
+            <th class="text-center nowrap">操作</th>
+        </tr>
+        </thead>
+        {/notempty}
+        <tbody>
+        {foreach $list as $key=>$vo}
+        <tr>
+             <td class='list-table-check-td think-checkbox'>
+                <label><input class="list-check-box" value='{$vo.id}' type='checkbox'></label>
+            </td>
+            <td class='text-center nowrap'>
+                {$vo.id|default='--'}
+            </td>
+            <td class='text-center nowrap'>
+                {$vo.u_name|default='--'}
+            </td>
+            <td class='text-center nowrap'>
+                {$vo.name|default='--'}
+            </td>
+            <td class='text-center nowrap'>
+                {$vo.idcard|default='--'}
+            </td>
+            <td class='text-center nowrap'>
+                <a href="{$vo.img}" target="_blank"><img style="width:100px;height:50px;" src="{$vo.img}" alt=""></a>
+            </td>
+            <td class='text-center nowrap'>
+                <a href="{$vo.imgb}" target="_blank"><img style="width:100px;height:50px;" src="{$vo.imgb}" alt=""></a>
+            </td>
+            <td class='text-center nowrap'>
+                {$vo.add_time|default='--'}
+            </td>
+            {if $vo.status eq 0}
+            <td class='text-center nowrap'>
+                未通过
+            </td>
+            {else /}
+            <td class='text-center nowrap'>
+                已通过
+            </td>
+            {/if}
+            <!--<td class='text-left nowrap'>-->
+            <!--    {notempty name='vo.img'}-->
+            <!--    <img data-tips-image style="width:60px;height:60px" src="{$vo.img|default=''}" class="margin-right-5 text-top">-->
+            <!--    {/notempty}-->
+            <!--</td>-->
+            <td class='text-center nowrap'>
+                <!--{if auth("admin/article_type/edit")}-->
+                <!--<a data-title="编辑银行卡" class="layui-btn layui-btn-sm" data-modal='{:url("edit")}?id={$vo.id}'>编 辑</a>-->
+                <!--{/if}-->
+                {if $vo.status eq 0}
+                <a class="layui-btn layui-btn-sm" data-confirm="确定要通过吗?" data-action="{:url('shimingpass')}" data-value="id#{$vo.id}" data-csrf="{:systoken('shimingpass')}">通过</a>
+                {/if}
+                {if auth("remove")}
+                <a class="layui-btn layui-btn-sm layui-btn-danger" data-confirm="确定要删除数据吗?" data-action="{:url('removeshiming')}" data-value="id#{$vo.id}" data-csrf="{:systoken('removeshiming')}">删 除</a>
+                {/if}
+            </td>
+        </tr>
+        {/foreach}
+        </tbody>
+    </table>
+    {empty name='list'}<span class="notdata">没有记录哦</span>{else}{$pagehtml|raw|default=''}{/empty}
+</div>
+{/block}

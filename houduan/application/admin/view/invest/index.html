@@ -1,0 +1,65 @@
+{extend name='admin@main'}
+
+{block name="content"}
+<div class="think-box-shadow">
+    {include file='invest/index_search'}
+    <table class="layui-table margin-top-10" lay-skin="line">
+        {notempty name='list'}
+        <thead>
+        <tr>
+            <th class='text-left nowrap' width="5%">项目ID</th>
+            <th class='text-left nowrap' width="40%">投资信息</th>
+            <th class='text-left nowrap' width="15%">投资人</th>
+            <th class='text-left nowrap' width="15%">投资数据</th>
+            <th class="text-left nowrap" width="15%">投资时间</th>
+            <th class="text-left nowrap" width="15%">状态</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        {/notempty}
+        <tbody>
+        {foreach $list as $key=>$vo}
+        <tr>
+            <td class='text-left' style="">
+                {$vo.id|default='--'}
+            </td>
+            <td class='text-left' style="max-width: 260px;overflow: hidden">
+                项目名称：{$vo.zh_cn|default='--'}<br>
+                房间单价：{$vo.danjia|default='--'}<br>
+                
+            </td>
+            <td class='text-left nowrap'>
+                投资人ID：{$vo.uid|default='--'}<br>
+                投资人帐号：{$vo.phone|default='--'}<br>
+            </td>
+            <td class='text-left nowrap'>
+                投资金额：{$vo.money|default='--'} <br>
+                费率：{$vo.rate|default='--'} %<br>
+                房间数量：{$vo.day|default='--'} 个<br>
+                反佣金额：{$vo.pay|default='--'}
+            </td>
+            <td class='text-left nowrap'>
+                投资时间：{$vo.time|default='--'}
+            </td>
+            
+            <td class='text-left nowrap'>
+                {if $vo['status'] == 0}
+                未完成
+                {else /}
+                已完成
+                {/if}
+            </td>
+            <td class='text-left nowrap'>
+                {if auth("admin/invest_list/detail")}
+                    {if $vo['status'] eq 0}
+                    <a class="layui-btn layui-btn-sm" data-action="{:url('resume')}" data-value="id#{$vo.id};clock#1" data-csrf="{:systoken('resume')}">退房</a>
+                    {/if}
+                {/if}
+            </td>
+        </tr>
+        {/foreach}
+        </tbody>
+    </table>
+    {empty name='list'}<span class="notdata">没有记录哦</span>{else}{$pagehtml|raw|default=''}{/empty}
+</div>
+{/block}

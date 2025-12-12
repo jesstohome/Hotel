@@ -1,0 +1,79 @@
+{extend name='admin@main'}
+
+{block name="content"}
+<div class="think-box-shadow">
+    {include file='invest_list/index_search'}
+    <table class="layui-table margin-top-10" lay-skin="line">
+        {notempty name='list'}
+        <thead>
+        <tr>
+            <th class='text-left nowrap' width="20%">订单类型</th>
+            <th class='text-left nowrap' width="15%">投资人</th>
+            <th class='text-left nowrap' width="15%">投资数据</th>
+            <th class="text-left nowrap" width="15%">投资时间</th>
+            <th class="text-left nowrap" width="15%">状态</th>
+            <th></th>
+        </tr>
+        </thead>
+        {/notempty}
+        <tbody>
+        {foreach $list as $key=>$vo}
+        <tr>
+            <td class='text-left' style="max-width: 100px;overflow: hidden">
+                {$vo.type|default='--'}<br>
+                {$vo.mingzi|default='--'}
+            </td>
+            <td class='text-left nowrap'>
+                投资人ID：{$vo.uid|default='--'}<br>
+                投资人帐号：{$vo.phone|default='--'}<br>
+                <span  style="color:red;">该用户总计未支付：{$vo.daifu|default='--'}</span>
+            </td>
+            <td class='text-left nowrap'>
+                返款收益：{$vo.pay|default='--'} <br>
+                单价：{$vo.money|default='--'} <br>
+                数量：{$vo.num|default='--'}
+            </td>
+            <td class='text-left nowrap'>
+                下单时间：{$vo.time|default='--'}<br>
+                支付时间：{$vo.zftime|default='--'}<br>
+                退房时间：{$vo.tftime|default='--'}<br>
+            </td>
+            {if $vo['status'] == 0}
+            <td class='text-left nowrap'>
+                未完成
+                <br><span  style="color:red;">订单待支付房间：{$vo.fnpay|default='--'}</span>
+                <br><span  style="color:red;">订单待支付消费：{$vo.xnpay|default='--'}</span>
+            </td>
+            {elseif $vo['status'] == 2}
+            <td class='text-left nowrap' style="color:red;">
+                待支付
+                <br><span  style="color:red;">订单待支付房间：{$vo.fnpay|default='--'}</span>
+                <br><span  style="color:red;">订单待支付消费：{$vo.xnpay|default='--'}</span>
+            </td>
+            {else /}
+            <td class='text-left nowrap' style="color:green;">
+                已完成
+                <br><span  style="color:red;">订单待支付房间：{$vo.fnpay|default='--'}</span>
+                <br><span  style="color:red;">订单待支付消费：{$vo.xnpay|default='--'}</span>
+            </td>
+            {/if}
+            <td class='text-left nowrap'>
+                
+                <a class="layui-btn layui-btn-sm layui-btn-danger" data-confirm="确定要删除该订单吗?" data-action="{:url('remove')}" data-value="id#{$vo.id}" data-csrf="{:systoken('remove')}">删 除</a>
+                {if $vo['status'] neq 1}
+                        <a data-title="消费品派单" class="layui-btn layui-btn-sm" data-modal='{:url("xiaofei")}?id={$vo.id}'>消费品派单</a>
+                {/if}
+                
+                <a data-title="订单详情" class="layui-btn layui-btn-sm" data-modal='{:url("detail")}?id={$vo.id}'>查看详情</a>
+                {if $vo['status'] eq 0}
+                <a class="layui-btn layui-btn-sm" data-action="{:url('resume')}" data-value="id#{$vo.id};clock#1" data-csrf="{:systoken('resume')}">退房</a>
+                
+                {/if}
+            </td>
+        </tr>
+        {/foreach}
+        </tbody>
+    </table>
+    {empty name='list'}<span class="notdata">没有记录哦</span>{else}{$pagehtml|raw|default=''}{/empty}
+</div>
+{/block}
